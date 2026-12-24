@@ -1,0 +1,98 @@
+{
+  "results": {
+    "0": {
+      "cyclic": {
+        "correct": 320,
+        "total": 320,
+        "ties": 0,
+        "target": 0.999999993853271,
+        "foil": 0.3067686039255932,
+        "margin": 0.6932313899276779
+      },
+      "nearest": {
+        "correct": 320,
+        "total": 320,
+        "ties": 0,
+        "target": 0.999999993853271,
+        "foil": 0.8819874230772257,
+        "margin": 0.11801257077604532
+      }
+    },
+    "1": {
+      "cyclic": {
+        "correct": 320,
+        "total": 320,
+        "ties": 0,
+        "target": 0.9862043935805559,
+        "foil": 0.3052990470168879,
+        "margin": 0.680905346563668
+      },
+      "nearest": {
+        "correct": 320,
+        "total": 320,
+        "ties": 0,
+        "target": 0.9862043935805559,
+        "foil": 0.8681019318755716,
+        "margin": 0.11810246170498431
+      }
+    },
+    "2": {
+      "cyclic": {
+        "correct": 320,
+        "total": 320,
+        "ties": 0,
+        "target": 0.9711394047364592,
+        "foil": 0.3053563631343422,
+        "margin": 0.665783041602117
+      },
+      "nearest": {
+        "correct": 313,
+        "total": 320,
+        "ties": 0,
+        "target": 0.9711394047364592,
+        "foil": 0.8574396544136107,
+        "margin": 0.11369975032284856
+      }
+    },
+    "4": {
+      "cyclic": {
+        "correct": 320,
+        "total": 320,
+        "ties": 0,
+        "target": 0.9439780479297042,
+        "foil": 0.3236339343013242,
+        "margin": 0.62034411362838
+      },
+      "nearest": {
+        "correct": 300,
+        "total": 320,
+        "ties": 0,
+        "target": 0.9439780479297042,
+        "foil": 0.8369198587257415,
+        "margin": 0.10705818920396268
+      }
+    },
+    "8": {
+      "cyclic": {
+        "correct": 315,
+        "total": 320,
+        "ties": 0,
+        "target": 0.8859445609152317,
+        "foil": 0.3418929834384471,
+        "margin": 0.5440515774767846
+      },
+      "nearest": {
+        "correct": 280,
+        "total": 320,
+        "ties": 0,
+        "target": 0.8859445609152317,
+        "foil": 0.7907867741771042,
+        "margin": 0.09515778673812747
+      }
+    }
+  },
+  "targets": 320,
+  "pool_size": 2500,
+  "neurons_per_token": 375,
+  "design": "fixed target and foils across loads; nested distinct-category distractors; target retrieved from first token; nearest foil preselected by frozen shape cosine; load 0 is direct-code control; cyclic loads 1/2 reproduce archived pilot"
+}

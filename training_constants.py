@@ -6,6 +6,7 @@ training_datasets = {'emnist-map': {'retina':True, 'colorize':True, 'rotate':Fal
                      'mnist-map': {'retina':True, 'colorize':True, 'rotate':False, 'scale':True},
                      'mnist-skip': {'retina':False, 'colorize':True, 'rotate':True, 'scale':True, 'skip': True},
                      'quickdraw': {'retina':True, 'colorize':True, 'rotate':False, 'scale':True},
+                     'quickdraw-pair': {'retina':True, 'colorize':True, 'rotate':False, 'scale':True, 'pair':True, 'pair_csv':'data/pairs.csv'},
                      'cifar10': {'retina':True, 'rotate':False, 'scale':True},
                      'square': {'retina':True, 'colorize':True, 'rotate':False, 'scale':True},
                      'line': {'retina':True, 'colorize':True, 'rotate':False, 'scale':True},
@@ -18,7 +19,8 @@ training_components = {'shape': [['emnist-map', 'mnist-map'], 2], # shape map, w
                        'cropped_object': [['quickdraw'], 2], # object and color recon
                        'skip_cropped': [['emnist-skip', 'mnist-skip'], 2], # mnist/emnist skip connection
                        'retinal': [['emnist-map', 'mnist-map'], 1], # retinal, scale, location
-                       'retinal_object': [['quickdraw'], 1]} # retinal, scale, location, object
+                       'retinal_object': [['quickdraw'], 1], # retinal, scale, location, object
+                       'retinal_pair': [['quickdraw-pair'], 1]} # two-object retinal pairs
 
 def text_to_tensor(text,height,width):
     img = Image.new('RGB', (width, height), (255, 255, 255))

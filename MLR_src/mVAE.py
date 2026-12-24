@@ -739,6 +739,8 @@ def component_to_grad(comp): # determine gradient for component training
         return ['shape', 'color']
     elif comp == 'retinal_object':
         return []
+    elif comp == 'retinal_pair':
+        return []
     else:
         raise Exception(f'Invalid component: {comp}')
 
@@ -752,10 +754,13 @@ def train(vae, optimizer, epoch, dataloaders, return_loss = False, seen_labels =
         loader=tqdm(dataloaders['mnist-map'], total = max_iter)
     elif ('quickdraw' in dataloaders):
         loader=tqdm(dataloaders['quickdraw'], total = max_iter)
+    elif ('quickdraw-pair' in dataloaders):
+        loader=tqdm(dataloaders['quickdraw-pair'], total = max_iter)
     elif ('emnist-skip' in dataloaders):
         loader=tqdm(dataloaders['emnist-skip'], total = max_iter)
     else:
-        print('none of the expected dataloaders available for tqdm initialization ')    
+        first_key = next(iter(dataloaders))
+        loader=tqdm(dataloaders[first_key], total = max_iter)
         
     train_loss, retinal_loss_train, cropped_loss_train = 0, 0, 0 # loss metrics returned to Training.py
     
@@ -777,7 +782,7 @@ def train(vae, optimizer, epoch, dataloaders, return_loss = False, seen_labels =
             #print(f'data: {sample_dataloader_name} decode: {whichdecode_use}')
             
 
-            if type(sample) == list:
+            if isinstance(sample, (list, tuple)):
                 if whichdecode_use in ['cropped', 'shape', 'color', 'object', 'cropped_object']:
                     sample = sample[1]   # cropped version
                 else:
@@ -833,6 +838,25 @@ def train(vae, optimizer, epoch, dataloaders, return_loss = False, seen_labels =
                                ], 0),
                     f"training_samples/{checkpoint_folder}/retinal_recon_obj_{epoch%2}.png",
                     nrow=25, normalize=False)
+
+        elif whichdecode_use == 'retinal_pair': # two-object quickdraw retinal pair training
+            left = data[:, :, :, :retina_size]
+            right = data[:, :, :, retina_size:]
+
+            recon_left, _, _, _, _ = vae(left, 'retinal', keepgrad)
+            recon_right, _, _, _, _ = vae(right, 'retinal', keepgrad)
+
+            loss_left = loss_function(recon_left['recon'], left, None)
+            loss_right = loss_function(recon_right['recon'], right, None)
+            loss = loss_left + loss_right
+
+            if count >= 0.9*max_iter:
+                wide_input = torch.cat([left[:25], right[:25]], dim=3)
+                wide_recon = torch.cat([recon_left['recon'][:25], recon_right['recon'][:25]], dim=3)
+                utils.save_image(
+                    torch.cat([wide_input.cpu(), wide_recon.cpu()], 0),
+                    f"training_samples/{checkpoint_folder}/pair_recon_{epoch%2}.png",
+                    nrow=25, normalize=False)
         
         #l1_norm = sum(p.abs().sum() for p in vae.parameters())
         #loss += l1_norm*0.0001
@@ -845,7 +869,8 @@ def train(vae, optimizer, epoch, dataloaders, return_loss = False, seen_labels =
         loader.set_description((f'epoch: {epoch}; mse: {loss.item():.5f};'))
         seen_labels = None #update_seen_labels(batch_labels,seen_labels)
 
-        test_data, labels = next(dataloaders['emnist-map'])
+        if 'emnist-map' in dataloaders:
+            test_data, labels = next(dataloaders['emnist-map'])
         #progress_out(vae, test_data[1], checkpoint_folder,'emnist'+str(epoch))    #this is used to test progress_out without waiting for a whole epoch
 
         if count % int(0.9*max_iter) == 0:

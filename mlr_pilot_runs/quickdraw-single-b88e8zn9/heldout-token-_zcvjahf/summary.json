@@ -1,0 +1,34 @@
+{
+  "counts_and_scores": {
+    "0": {
+      "correct": 320,
+      "ties": 0,
+      "total": 320,
+      "mean_target_cosine": 0.999999993853271,
+      "mean_foil_cosine": 0.3067686039255932,
+      "mean_margin": 0.6932313899276779
+    },
+    "1": {
+      "correct": 320,
+      "ties": 0,
+      "total": 320,
+      "mean_target_cosine": 0.9862043935805559,
+      "mean_foil_cosine": 0.3052990470168879,
+      "mean_margin": 0.680905346563668
+    },
+    "2": {
+      "correct": 320,
+      "ties": 0,
+      "total": 320,
+      "mean_target_cosine": 0.9711394047364592,
+      "mean_foil_cosine": 0.3053563631343422,
+      "mean_margin": 0.665783041602117
+    }
+  },
+  "pool_size": 2500,
+  "neurons_per_token": 375,
+  "checkpoint": "../checkpoint.pth",
+  "split": "../split_and_run.json",
+  "code": "cropped shape posterior mean",
+  "foil_rule": "cyclic next drawing within category"
+}
